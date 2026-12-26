@@ -181,6 +181,7 @@ export const referenceSheets = [
 const person = (name, url) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
 const panagimpanArtist = person('@resswatchii', 'https://www.instagram.com/resswatchii/');
 const scrapArtist = person('Udan001', 'https://udan001.itch.io');
+const kerberosDirector = person('edkerberos', 'https://edkerberos.itch.io');
 const mySister = person('@fwmii.yu', 'https://www.instagram.com/fwmii.yu/');
 
 // Small helper: turntable, wireframes, UVs and texture of one Panagimpan model
@@ -526,7 +527,7 @@ export const gameContributions = [
             { type: 'image', src: 'img/work/motion-cube-1.jpg', caption: 'Breakable cube', section: 'My Contributions' },
             { type: 'image', src: 'img/work/motion-cube-2.jpg', caption: 'The cube breaking apart', section: 'My Contributions' },
         ],
-        description: 'A short VR game made for our Advanced Physics class. I made the 3D assets.',
+        description: `A short VR game made for our Advanced Physics class. I made the 3D assets.\n\nConcept art by ${kerberosDirector}, our game director at Kerberos Studios.`,
     },
     {
         title: 'The Circus',
