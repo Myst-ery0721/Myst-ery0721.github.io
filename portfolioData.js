@@ -177,17 +177,23 @@ export const referenceSheets = [
 //    link   = (optional) { url: '...', label: 'Play the game' }
 // ---------------------------------------------------------------------
 
+// Links to the people who designed the characters and concepts
+const person = (name, url) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
+const panagimpanArtist = person('@resswatchii', 'https://www.instagram.com/resswatchii/');
+const scrapArtist = person('Udan001', 'https://udan001.itch.io');
+const mySister = person('@fwmii.yu', 'https://www.instagram.com/fwmii.yu/');
+
 // Small helper: turntable, wireframes, UVs and texture of one Panagimpan model
 const panagimpanModel = (id, title, triangles, about) => ({
     title,
     subtitle: `${triangles} triangles`,
     image: `img/work/pan-${id}.jpg`,
     video: `img/work/pan-${id}.mp4`,
-    description: about,
+    description: `${about}\n\nConcept art by ${panagimpanArtist}. 3D model and texture by me.`,
     tags: ['Panagimpan', `${triangles} triangles`, 'Blender'],
     media: [
         { type: 'video', src: `img/work/pan-${id}.mp4`, poster: `img/work/pan-${id}.jpg`, caption: 'Turnaround' },
-        { type: 'image', src: `img/work/pan-${id}-wire1.jpg`, caption: 'Wireframe: 13,744 triangles' },
+        { type: 'image', src: `img/work/pan-${id}-wire1.jpg`, caption: 'Wireframe, front' },
         { type: 'image', src: `img/work/pan-${id}-wire2.jpg`, caption: 'Wireframe, back' },
         { type: 'image', src: `img/work/pan-${id}-uv.jpg`, caption: 'UV layout' },
         { type: 'image', src: `img/work/pan-${id}-tex.jpg`, caption: 'Texture' },
@@ -199,7 +205,7 @@ export const featuredProject = {
     title: 'Panagimpan',
     status: 'Released',
     label: 'Capstone project',
-    description: 'A game about guessing how your friend feels, played by two people on one phone. It is our capstone project at Kerberos Studios, a team of five.\n\nI am the only 3D artist on the team, so every 3D model in the game is mine.',
+    description: `A game about guessing how your friend feels, played by two people on one phone. It is our capstone project at Kerberos Studios, a team of five.\n\nI am the only 3D artist on the team, so I made every 3D model in the game. Concept art by ${panagimpanArtist}.`,
     tags: ['Sole 3D Artist', 'Kerberos Studios', 'Blender'],
     link: { url: 'https://kerberos-studios.itch.io/panagimpan', label: 'View on itch.io' },
     media: [
@@ -270,7 +276,7 @@ export const majorProjects = [
         subtitle: 'Lead 3D Artist, Likha Forge',
         image: 'img/work/sns-willie.jpg',
         video: ['img/work/sns-willie.mp4', 'img/work/sns-workshops.mp4'], // play one after another, then loop
-        description: 'Craft fast, meet the quota and survive another day. I led the 3D art for this game with team Likha Forge. Everything shown here is my own work: Willie, the workstations, the materials and items, and the underground rooms.\n\nWe are currently rebuilding the game.',
+        description: `Craft fast, meet the quota and survive another day. I led the 3D art for this game with team Likha Forge. I made all the 3D work shown here: Willie, the workstations, the materials and items, and the underground rooms.\n\nConcept art by ${scrapArtist}. We are currently rebuilding the game.`,
         kind: 'Team project',
         tags: ['Lead 3D Artist', 'Likha Forge', 'Blender', 'Unity'],
         link: { url: 'https://mysteryarts.itch.io/scrap-n-serve', label: 'Play the alpha' },
@@ -281,7 +287,7 @@ export const majorProjects = [
         subtitle: 'Personal project, hand-painted',
         image: 'img/work/coon.jpg',
         video: 'img/work/coon-tile.mp4', // smaller copy for the tile; the pop-up plays the full one
-        description: 'My first hand-painted character: a very tired raccoon on his way to work. I took him from the first model to a painted texture, a rig and a set of animations.\n\n15,239 triangles in total: 13,744 for Mr. Coon and 1,495 for his briefcase.',
+        description: `My first hand-painted character: a very tired raccoon on his way to work. He started as my idea, and my sister, ${mySister}, designed his final look. I took him from the first model to a painted texture, a rig and a set of animations.\n\n15,239 triangles in total: 13,744 for Mr. Coon and 1,495 for his briefcase.`,
         kind: 'Personal project',
         tags: ['Hand-painted', '15,239 triangles', '49-bone rig', '6 animations', 'Blender'],
         media: [
@@ -460,7 +466,7 @@ export const gameContributions = [
             { type: 'image', src: 'img/GameDev/pan-screens.jpg', caption: 'Screens from the game', section: 'Screenshots' },
             ...panagimpanContributions,
         ],
-        description: 'One phone. Two friends. Can you guess how they feel? You answer by making the face, and the game reads it through the camera. I made every 3D model in the game.',
+        description: `One phone. Two friends. Can you guess how they feel? You answer by making the face, and the game reads it through the camera. I made every 3D model in the game.\n\nConcept art by ${panagimpanArtist}.`,
     },
     {
         title: 'Scrap & Serve',
@@ -476,7 +482,7 @@ export const gameContributions = [
             { type: 'image', src: 'img/GameDev/scrap-1.jpg', caption: 'The underground rooms', section: 'Screenshots' },
             ...scrapAndServeMedia,
         ],
-        description: 'Craft fast, meet the quota and survive another day. I led the 3D art and made the main character, workstations, items and rooms.',
+        description: `Craft fast, meet the quota and survive another day. I led the 3D art and modeled the main character, workstations, items and rooms.\n\nConcept art by ${scrapArtist}.`,
     },
     {
         title: 'Snap! Polteroid',

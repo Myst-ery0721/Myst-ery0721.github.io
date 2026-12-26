@@ -1137,3 +1137,7 @@ section[id] { scroll-margin-top: var(--pf-nav-height); }
 .pf-status--released::before { background: #4ade80; }
 .pf-status--in-progress::before { background: #fbbf24; }
 .pf-status--prototype::before { background: #60a5fa; }
+
+/* Links inside descriptions (credits) */
+.pf-detail__text a { color: #f87171; text-decoration: underline; text-underline-offset: 3px; }
+.pf-detail__text a:hover { color: #fff; }
