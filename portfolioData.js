@@ -284,12 +284,12 @@ export const majorProjects = [
     },
     {
         title: 'Mr. Coon',
-        subtitle: 'Personal project, hand-painted',
+        subtitle: 'Personal project, 2025',
         image: 'img/work/coon.jpg',
         video: 'img/work/coon-tile.mp4', // smaller copy for the tile; the pop-up plays the full one
         description: `My first hand-painted character: a very tired raccoon on his way to work. He started as my idea, and my sister, ${mySister}, designed his final look. I took him from the first model to a painted texture, a rig and a set of animations.\n\n15,239 triangles in total: 13,744 for Mr. Coon and 1,495 for his briefcase.`,
         kind: 'Personal project',
-        tags: ['Hand-painted', '15,239 triangles', '49-bone rig', '6 animations', 'Blender'],
+        tags: ['2025', 'Hand-painted', '15,239 triangles', '49-bone rig', '6 animations', 'Blender'],
         media: [
             { type: 'video', src: 'img/work/coon.mp4', poster: 'img/work/coon.jpg', caption: 'All animations' },
             coonClip('idle', 'Idle'),
@@ -418,6 +418,7 @@ export const games = [
             { type: 'image', src: 'img/GameDev/seal-model-normal.jpg', caption: 'Normal seal' },
             { type: 'image', src: 'img/GameDev/seal-model-tough.jpg', caption: 'Tough seal' },
             { type: 'image', src: 'img/GameDev/seal-model-baby.jpg', caption: 'Baby seal' },
+            { type: 'image', src: 'img/GameDev/seal-model-impostor.jpg', caption: 'Impostor seal' },
             { type: 'image', src: 'img/GameDev/seal-floaters.jpg', caption: 'The floaters' },
         ],
     },
@@ -543,8 +544,9 @@ export const gameContributions = [
         contributionImages: [
             { src: 'img/GameDev/circus4.webp', caption: 'Stage background' },
             { src: 'img/GameDev/circus5.webp', caption: 'Curtain' },
+            { src: 'img/GameDev/circus-sign.jpg', caption: 'Round sign (UI)' },
         ],
-        description: 'Shoot up some monsters in this carnival-stall style shooter. I painted the 2D backgrounds.',
+        description: 'Shoot up some monsters in this carnival-stall style shooter. I painted the 2D backgrounds and the wooden round sign.',
     },
     {
         title: "Lily's Dramaturgy",
