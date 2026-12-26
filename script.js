@@ -379,6 +379,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Initialize basic features
         initMobileMenu();
         initHeroTrailer();
+        const footerYear = document.getElementById('footer-year'); // keeps the year at the bottom current
+        if (footerYear) footerYear.textContent = new Date().getFullYear();
         initPortfolioTabs();
         // initHeroGrid();        // [COMMENTED OUT] hero grid replaced by a background video in index.html
         // initConceptGrid();        // [REPLACED] by initIllustrationPanel() below

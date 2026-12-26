@@ -211,8 +211,11 @@ export function createCard({ image, video = '', title, subtitle = '', status = '
     const text = document.createElement('div');
     text.className = 'pf-card__text';
     text.innerHTML = `
-        <span class="pf-card__title">${title}</span>
-        ${subtitle ? `<span class="pf-card__subtitle">${subtitle}</span>` : ''}
+        <span class="pf-card__names">
+            <span class="pf-card__title">${title}</span>
+            ${subtitle ? `<span class="pf-card__subtitle">${subtitle}</span>` : ''}
+        </span>
+        <span class="pf-card__more" aria-hidden="true">View details</span>
     `;
     media.appendChild(text);
     if (status) media.appendChild(createStatus(status));
