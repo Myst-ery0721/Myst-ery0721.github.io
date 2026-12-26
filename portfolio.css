@@ -19,7 +19,6 @@
     /* SIZES -- change these to make things bigger or smaller everywhere */
     --pf-tile: 240px;          /* width of 3:4 and square tiles */
     --pf-tile-wide: 320px;     /* width of 16:9 tiles (game gallery) */
-    --pf-list-thumb: 168px;    /* game list thumbnails (right column) */
     --pf-popup-media: min(60vh, calc(100vh - 20rem)); /* max height of pop-up images/videos.
                                   60vh = 60% of the screen; the calc() leaves room
                                   for the title and text on short laptop screens */
@@ -366,142 +365,44 @@
 
 
 /* ---------------------------------------------------------------------
-   GAME DEV: Part 1 (slideshow + details | game list)
+   GAME DEV: Part 1 (solo projects, side by side)
    --------------------------------------------------------------------- */
-.pf-games-top {
+.pf-solo {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(340px, 1fr);
-    gap: 1.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.25rem;
     margin-bottom: 4rem;
 }
-
-.pf-player__info {
-    margin-top: 0.5rem;
-}
-
-.pf-player__title {
-    font-family: var(--pf-heading-font);
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    font-weight: 400;
-    color: var(--pf-text);
-    line-height: 1.2;
-}
-
-/* The mini scroller for the description */
-.pf-player__description {
-    max-height: 12rem;
-    margin-top: 1rem;
-    padding-right: 0.75rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
-.pf-player__description:focus-visible {
-    outline: 1px solid rgba(220, 38, 38, 0.6);
-    outline-offset: 4px;
-}
-
-.pf-player__text p {
-    max-width: 75ch;
-    color: var(--pf-text-soft);
-    line-height: 1.8;
-}
-
-.pf-player__text p + p { margin-top: 0.9rem; }
-
-/* Right column: the list stretches to the left column's height and scrolls */
-.pf-games-list-wrap {
-    position: relative;
-    min-height: 320px;
-}
-
-.pf-games-list-label {
-    margin: 0 0 0.75rem;
-    color: var(--pf-text-muted);
-    font-size: 0.85rem;
-}
-
-.pf-game-list {
-    position: absolute;
-    top: 2rem;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding-right: 0.25rem;
-}
-
-.pf-list-item {
-    display: grid;
-    grid-template-columns: var(--pf-list-thumb) minmax(0, 1fr);
-    gap: 0.85rem;
-    align-items: center;
-    width: 100%;
-    padding: 0.4rem;
-    text-align: left;
-    border-radius: 0.5rem;
-    border-left: 3px solid transparent;
-    transition: background-color 0.2s, border-color 0.2s;
-}
-
-.pf-list-item:hover,
-.pf-list-item:focus-visible {
-    background: rgba(255, 255, 255, 0.05);
-    outline: none;
-}
-
-.pf-list-item.is-active {
-    background: rgba(153, 27, 27, 0.18);
-    border-left-color: var(--pf-red-bright);
-}
-
-.pf-list-item__thumb {
-    position: relative;
+.pf-solo__game { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; min-width: 0; }
+.pf-solo__stage {
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-radius: 0.35rem;
-    background: var(--pf-surface);
+    border-radius: 0.5rem;
+    background: #000;
+    box-shadow: 0 0 0 1px var(--pf-line);
 }
-
-.pf-list-item__thumb > * {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.pf-list-item__thumb .pf-missing { min-height: 0; padding: 0.25rem; font-size: 0.65rem; }
-.pf-list-item__thumb .pf-missing code { display: none; }
-
-.pf-list-item__text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    min-width: 0;
-}
-
-.pf-list-item__title {
+.pf-solo__stage > * { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pf-solo__heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; }
+.pf-solo__heading h4 {
+    margin: 0;
+    font-family: var(--pf-heading-font);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    font-weight: 400;
+    line-height: 1.2;
     color: var(--pf-text);
-    font-size: 1rem;
-    line-height: 1.3;
 }
+.pf-solo__heading .pf-status { position: static; flex: none; }
+.pf-solo__game > .pf-tags { align-content: start; }
+.pf-solo__text { margin-top: 1rem; }
+.pf-solo__text p { color: var(--pf-text-soft); line-height: 1.7; }
+.pf-solo__text p + p { margin-top: 0.75rem; }
+.pf-solo__buttons { display: flex; flex-wrap: wrap; align-content: start; gap: 0.75rem; margin-top: 1.25rem; }
+#solo-games-section .pf-row-heading { margin-top: 0; }
 
-.pf-list-item__meta {
-    color: var(--pf-text-muted);
-    font-size: 0.78rem;
+@media (max-width: 768px) {
+    .pf-solo { grid-template-columns: minmax(0, 1fr); }
+    .pf-solo__game + .pf-solo__game { margin-top: 3rem; }
 }
-
-@media (max-width: 900px) {
-    .pf-games-top { grid-template-columns: minmax(0, 1fr); }
-    :root { --pf-list-thumb: 128px; }
-    .pf-games-list-wrap { min-height: 0; }
-    .pf-game-list { position: static; overflow: visible; }
-}
-
 
 /* ---------------------------------------------------------------------
    3D ARTIST: viewer + gallery
@@ -570,8 +471,7 @@
 .pf-modal__backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.9);
     opacity: 0;
     transition: opacity 0.25s ease;
 }
@@ -579,7 +479,7 @@
 .pf-modal__panel {
     position: relative;
     width: 100%;
-    max-width: 960px;
+    max-width: 1160px;
     max-height: 100%;
     display: flex;
     flex-direction: column;
@@ -835,3 +735,352 @@
         height: min(var(--pf-popup-media), 56.25cqw);
     }
 }
+
+
+/* ---------------------------------------------------------------------
+   LAPTOP / DESKTOP SCALE: makes everything a bit smaller (phones unchanged)
+   Raise font-size back toward 100% to make text and spacing bigger again.
+   --------------------------------------------------------------------- */
+@media (min-width: 769px) {
+    html { font-size: 87.5%; }
+
+    :root {
+        --pf-tile: 200px;
+        --pf-tile-wide: 280px;
+        --pf-nav-height: 77px;
+    }
+
+    .pf-wrap,
+    .about-grid { max-width: 1200px; }
+    .about-grid { grid-template-columns: min(400px, 35%) 1fr; }
+    .pf-featured #model-container { height: min(62vh, 540px); }
+}
+
+/* ---------------------------------------------------------------------
+   ONE-PAGE LAYOUT: 3D WORK and GAMES sections
+   --------------------------------------------------------------------- */
+section[id] { scroll-margin-top: var(--pf-nav-height); }
+
+.pf-hero-role {
+    margin: 1.5rem 0 1.75rem;
+    font-family: var(--pf-heading-font);
+    font-size: clamp(1.25rem, 2.4vw, 2rem);
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.pf-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid var(--pf-red-bright);
+    border-radius: 0.5rem;
+    background: var(--pf-red);
+    color: #fff;
+    font-family: var(--pf-heading-font);
+    letter-spacing: 0.03em;
+    transition: background-color 0.2s;
+}
+.pf-button:hover,
+.pf-button:focus-visible { background: #b91c1c; }
+.pf-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.pf-detail__text + .pf-button,
+.pf-tags + .pf-button { margin-top: 1.5rem; }
+
+.pf-row-heading {
+    margin: 4rem 0 1.25rem;
+    font-family: var(--pf-heading-font);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 400;
+    color: var(--pf-text);
+}
+.pf-row-heading + .pf-section-intro { margin-top: -0.75rem; }
+#game-contributions-section .pf-row-heading { margin-top: 0; }
+
+/* Featured project */
+.pf-player__title {
+    font-family: var(--pf-heading-font);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+    color: var(--pf-text);
+    line-height: 1.2;
+}
+.pf-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: center;
+}
+.pf-feature__label { color: #f87171; margin-bottom: 0.35rem; font-family: var(--pf-heading-font); font-size: 1.3rem; }
+.pf-feature + .pf-row-heading { margin-top: 2rem; }
+
+/* Rows of tiles */
+.pf-tiles { display: grid; gap: 1.25rem; }
+.pf-tiles--five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; }
+.pf-tiles--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pf-tiles--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pf-tiles--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pf-tiles--two .pf-card__title { font-family: var(--pf-heading-font); font-size: 1.6rem; }
+.pf-tiles--two .pf-card__subtitle { font-size: 0.95rem; }
+.pf-tiles--three .pf-card__title,
+.pf-tiles--four .pf-card__title { font-family: var(--pf-heading-font); font-size: 1.25rem; }
+.pf-tiles--five .pf-card__media { aspect-ratio: 1 / 1; }
+.pf-tiles--two .pf-card:hover,
+.pf-tiles--two .pf-card:focus-visible { transform: translateY(-4px) scale(1.015); }
+@media (hover: hover) {
+    .pf-tiles:hover .pf-card:not(:hover) { filter: brightness(0.6) saturate(0.8); }
+}
+
+/* Clean edges on the 3D tiles: only the bottom is shaded, so the text stays readable */
+.pf-tiles .pf-card__vignette {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 22%, transparent 45%);
+}
+
+.pf-ratio-classic .pf-card__media { aspect-ratio: 4 / 3; }
+
+@media (max-width: 900px) {
+    .pf-feature { grid-template-columns: minmax(0, 1fr); }
+    .pf-tiles--five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pf-tiles--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .pf-tiles--two, .pf-tiles--three, .pf-tiles--four { grid-template-columns: minmax(0, 1fr); }
+    .pf-tiles--five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pf-tiles--five > :first-child { grid-column: 1 / -1; }
+    .pf-tiles--five > :first-child .pf-card__media { aspect-ratio: 16 / 9; }
+}
+/* Tile that plays several videos in order */
+.pf-playlist video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease; }
+.pf-playlist video.is-on { opacity: 1; }
+
+/* Project pop-up: large picture, text, then every other picture in rows */
+.pf-lead { display: flex; justify-content: center; background: #000; }
+.pf-lead .pf-shot { display: block; width: 100%; height: min(50vh, 56vw); background: #000; }
+.pf-lead img, .pf-lead video { width: 100%; height: 100%; object-fit: contain; }
+.pf-lead video.pf-shot { height: min(50vh, 56vw); }
+
+.pf-album { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 14px; margin-top: 2.25rem; }
+.pf-album-section .pf-detail__subheading + .pf-album { margin-top: 1rem; }
+.pf-album__item { margin: 0; min-width: 0; max-width: 100%; }
+.pf-album .pf-shot {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0.4rem;
+    background: var(--pf-surface);
+    box-shadow: 0 0 0 1px var(--pf-line);
+}
+.pf-album img { width: 100%; height: 100%; object-fit: cover; }
+.pf-album figcaption { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.4; color: var(--pf-text-soft); text-align: left; }
+.pf-shot--zoom { cursor: zoom-in; transition: box-shadow 0.2s; }
+.pf-album .pf-shot--zoom:hover,
+.pf-album .pf-shot--zoom:focus-visible { box-shadow: 0 0 0 2px var(--pf-red-bright), 0 0 24px -4px rgba(220, 38, 38, 0.6); outline: none; }
+
+.pf-zoom {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.95);
+    cursor: zoom-out;
+}
+.pf-zoom img { min-height: 0; max-width: 100%; max-height: calc(100% - 2.5rem); object-fit: contain; }
+.pf-zoom p { margin-top: 0.75rem; color: var(--pf-text-soft); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+/* ---------------------------------------------------------------------
+   ABOUT ME: intro, skills and resume button
+   --------------------------------------------------------------------- */
+.pf-about__lead {
+    margin-top: 1.5rem;
+    font-family: var(--pf-heading-font);
+    font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+    line-height: 1.5;
+    color: var(--pf-text);
+}
+.pf-about__text {
+    max-width: 68ch;
+    margin-top: 0.9rem;
+    line-height: 1.8;
+    color: var(--pf-text-soft);
+}
+.pf-about__text a { color: #f87171; text-decoration: underline; text-underline-offset: 0.2em; }
+.pf-about__text a:hover, .pf-about__text a:focus-visible { color: #fff; }
+
+.pf-skills { margin: 1.5rem 0 1.75rem; }
+.pf-skills > div {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--pf-line);
+}
+.pf-skills > div:last-child { border-bottom: 1px solid var(--pf-line); }
+.pf-skills dt {
+    font-family: var(--pf-heading-font);
+    color: #f87171;
+}
+.pf-skills dd { margin: 0; line-height: 1.6; color: var(--pf-text-soft); }
+.pf-tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pf-tools li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 54px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--pf-line);
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--pf-text);
+    line-height: 1.3;
+}
+.pf-tools img { flex: none; width: 36px; height: 36px; object-fit: contain; }
+
+@media (max-width: 768px) {
+    .about-content .about-star { display: none; }
+    .pf-about__text { max-width: none; }
+    .pf-skills { text-align: left; }
+    .pf-tools { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------------------
+   LANDING PAGE: trailer on the right, name and buttons on the left
+   --------------------------------------------------------------------- */
+.pf-landing { min-height: 560px; overflow: hidden; background: #000; }
+
+.pf-hero-trailer {
+    position: absolute;
+    top: var(--pf-nav-height);
+    right: 0;
+    width: 80%;
+    height: calc(100% - var(--pf-nav-height));
+    object-fit: cover;
+    background: #000;
+    pointer-events: none;
+}
+
+/* Fades the trailer into the black page: from the left and at the bottom */
+.pf-hero-fade {
+    position: absolute;
+    inset: var(--pf-nav-height) 0 0 0;
+    background:
+        linear-gradient(to top, #000 0%, transparent 18%),
+        linear-gradient(to right, #000 20%, rgba(0, 0, 0, 0.82) 32%, rgba(0, 0, 0, 0.3) 46%, transparent 58%),
+        rgba(0, 0, 0, 0.12);
+    pointer-events: none;
+}
+
+.pf-hero-text {
+    position: absolute;
+    z-index: 2;
+    top: calc(50% + var(--pf-nav-height) / 2);
+    left: max(6vw, calc(50% - 600px));
+    width: min(36vw, 460px);
+    transform: translateY(-50%);
+}
+.pf-hero-text h1 { margin: 0 0 0 -5%; }
+.pf-hero-text img { display: block; width: 100%; aspect-ratio: 2.3; object-fit: cover; } /* trims the empty space around the logo */
+.pf-hero-text .pf-hero-role { text-align: left; }
+.pf-hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.pf-button--ghost { border-color: rgba(255, 255, 255, 0.45); background: rgba(0, 0, 0, 0.45); }
+.pf-button--ghost:hover,
+.pf-button--ghost:focus-visible { border-color: #fff; background: rgba(0, 0, 0, 0.7); }
+
+.pf-hero-caption {
+    position: absolute;
+    z-index: 2;
+    right: max(4vw, calc(50% - 600px));
+    bottom: 1.75rem;
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--pf-red-bright);
+    color: var(--pf-text-soft);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-shadow: 0 1px 6px #000;
+}
+.pf-hero-caption strong {
+    display: block;
+    font-family: var(--pf-heading-font);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #fff;
+}
+
+/* Phones: trailer on top, name and buttons under it */
+@media (max-width: 768px) {
+    .pf-hero-trailer { width: 100%; height: 48%; }
+    .pf-hero-fade {
+        bottom: auto;
+        height: 48%;
+        background: linear-gradient(to top, #000 0%, transparent 30%), rgba(0, 0, 0, 0.08);
+    }
+    .pf-hero-text {
+        top: calc(48% + var(--pf-nav-height) + 1.5rem);
+        left: 0;
+        right: 0;
+        width: min(78vw, 340px);
+        margin: 0 auto;
+        transform: none;
+        text-align: center;
+    }
+    .pf-hero-text h1 { margin: 0; }
+    .pf-hero-text .pf-hero-role { margin: 1rem 0 1.25rem; text-align: center; }
+    .pf-hero-actions { justify-content: center; }
+    .pf-hero-caption {
+        top: calc(48% + var(--pf-nav-height) - 3.4rem);
+        right: auto;
+        bottom: auto;
+        left: 1.25rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ---------- LOADING SCREEN SAFETY ----------
+   If something ever fails to load, the loading screen still goes away by itself. */
+#preloader { animation: pf-preloader-out 0.4s 6s forwards; }
+@keyframes pf-preloader-out { to { opacity: 0; visibility: hidden; } }
+
+/* Phones: keep the row of social icons inside the screen */
+@media (max-width: 767px) { #contact .gap-12 { gap: 1.75rem; flex-wrap: wrap; } }
+
+/* ---------- STATUS BUBBLE ----------
+   Upper right corner of a tile. The text comes from "status" in portfolioData.js */
+.pf-status {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.pf-status::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: #f87171; }
+.pf-status--released::before { background: #4ade80; }
+.pf-status--in-progress::before { background: #fbbf24; }
+.pf-status--prototype::before { background: #60a5fa; }

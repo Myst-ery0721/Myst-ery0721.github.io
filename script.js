@@ -1,5 +1,5 @@
 // Import model handling functions
-import { initModelViewer } from './modelHandler.js';
+// import { initModelViewer } from './modelHandler.js'; // [NO LONGER USED] see artist3dPanel.js
 
 // [ADDED] New portfolio panels (content lives in portfolioData.js)
 import { initIllustrationPanel } from './illustrationPanel.js';
@@ -322,11 +322,63 @@ function initPortfolioTabs() {
     });
 }
 
+// LANDING PAGE TRAILER: shows the name of the model on screen.
+// Each line is [second it appears in img/trailer.mp4, project, piece].
+const heroCaptions = [
+    [0, 'Scrap & Serve', 'Willie'],
+    [2.58, 'Scrap & Serve', 'Workstations'],
+    [4.88, 'Scrap & Serve', 'In the game'],
+    [7.38, 'Mr. Coon', 'Personal project'],
+    [13.38, 'Panagimpan', 'Jeepney'],
+    [15.17, 'Panagimpan', 'School Book'],
+    [16.96, 'Panagimpan', 'Blanket House'],
+    [18.75, 'Panagimpan', 'Tusok-Tusok'],
+    [20.46, 'Panagimpan', 'Trumpo'],
+    [22.17, 'Snap! Polteroid', 'Bedroom'],
+    [24.46, 'Snap! Polteroid', 'Kitchen'],
+    [26.46, 'Motion Sickness', 'Warp Dagger'],
+    [27.96, 'Motion Sickness', 'Grappling gun'],
+    [29.42, 'Seal Splash', 'Personal project'],
+    [31.71, 'Epic Sword', 'Personal project'],
+    [34.12, 'Medieval House', 'Personal project'],
+];
+
+function initHeroTrailer() {
+    const video = document.getElementById('hero-trailer');
+    const caption = document.getElementById('hero-caption');
+    if (!video || !caption) return;
+
+    let shown = -1;
+    const update = () => {
+        const index = heroCaptions.reduce((last, cue, i) => (video.currentTime >= cue[0] ? i : last), 0);
+        if (index === shown) return;
+        shown = index;
+        const [, project, piece] = heroCaptions[index];
+        const name = document.createElement('strong');
+        name.textContent = project;
+        caption.replaceChildren(name, piece);
+    };
+    video.addEventListener('timeupdate', update);
+    update();
+
+    // Visitors who turned animations off on their device see the still picture
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.autoplay = false;
+        video.pause();
+        return;
+    }
+    // Pause while the trailer is scrolled away, so the page stays light
+    new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+    }).observe(video);
+}
 // Initialize everything when the DOM is loaded
 document.addEventListener('DOMContentLoaded', async () => {
     try {
         // Initialize basic features
         initMobileMenu();
+        initHeroTrailer();
         initPortfolioTabs();
         // initHeroGrid();        // [COMMENTED OUT] hero grid replaced by a background video in index.html
         // initConceptGrid();        // [REPLACED] by initIllustrationPanel() below
@@ -335,27 +387,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         // updateGameSlide();
 
         // [ADDED] New portfolio panels
-        initIllustrationPanel();
+        // initIllustrationPanel();  // [HIDDEN] un-comment together with the ILLUSTRATOR button in index.html
         initGamePanel();
 
-        // Initialize 3D model viewer
-        // [REPLACED] the viewer + thumbnail selector with one featured model + image gallery
-        const modelContainer = document.getElementById('model-container');
-        if (modelContainer) {
-            // await initModelViewer('model-container');
-            await init3DPanel();
-            console.log('3D viewer initialized successfully');
-        }
+        // 3D WORK section
+        init3DPanel();
 
         // Hide preloader after everything is initialized
         const preloader = document.getElementById('preloader');
         if (preloader) {
             setTimeout(() => {
                 preloader.classList.add('hidden');
-            }, 1000);
+            }, 200);
         }
     } catch (error) {
         console.error('Error during initialization:', error);
+        document.getElementById('preloader')?.classList.add('hidden'); // never leave visitors stuck on the loading screen
     }
 });
 

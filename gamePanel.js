@@ -1,26 +1,25 @@
 // =====================================================================
 //  GAME DEV PANEL
 //  Part 1: SOLO PROJECTS ("games" list)
-//          slideshow + full description (left), list of games (right)
+//          side by side with video and text, "See more" opens a pop-up
 //  Part 2: CONTRIBUTIONS ("gameContributions" list)
 //          gallery, click for a pop-up that autoplays the game's video
 // =====================================================================
 import { games, gameContributions } from './portfolioData.js';
 import {
-    createImage, createCard, createSlideshow,
-    createTags, createParagraphs, createGallery, openDetails,
+    createMedia, createCard,
+    createTags, createParagraphs, createLinkButton, createStatus, openProject,
 } from './components.js';
 
 export function initGamePanel() {
-    const player = document.getElementById('game-player');
-    const list = document.getElementById('game-list');
+    const solo = document.getElementById('solo-games');
     const gallery = document.getElementById('game-gallery');
 
-    // Part 1: solo projects
-    if (player && list && games.length) {
-        buildPlayer(player);
-        buildList(list);
-        showGame(0);
+    // Part 1: solo projects (hide the whole section if the list is empty)
+    if (solo && games.length) {
+        solo.replaceChildren(...games.map(createSoloGame));
+    } else if (solo) {
+        solo.parentElement.hidden = true;
     }
 
     // Part 2: contributions (hide the whole section if the list is empty)
@@ -38,118 +37,108 @@ function gameTags(game) {
 
 
 // ---------------------------------------------------------------------
-//  Part 1: left column
+//  Part 1: one solo game. The first "media" item is shown here,
+//  everything else is in the "See more" pop-up.
 // ---------------------------------------------------------------------
-function buildPlayer(player) {
-    player.innerHTML = `
-        <div class="pf-player__show"></div>
-        <div class="pf-player__info">
-            <h3 class="pf-player__title"></h3>
-            <div class="pf-player__tags"></div>
-            <div class="pf-player__description" tabindex="0" aria-label="Game description"></div>
-        </div>
-    `;
+function createSoloGame(game) {
+    const first = (game.media && game.media[0]) || { type: 'image', src: game.thumbnail, caption: '' };
+
+    const block = document.createElement('article');
+    block.className = 'pf-solo__game';
+
+    const stage = document.createElement('div');
+    stage.className = 'pf-solo__stage';
+    const media = createMedia(first, { autoplay: true });
+    media.setAttribute('aria-label', `${game.title}: ${first.caption || 'picture'}`);
+    stage.appendChild(media);
+
+    const heading = document.createElement('div');
+    heading.className = 'pf-solo__heading';
+    const title = document.createElement('h4');
+    title.textContent = game.title;
+    heading.appendChild(title);
+    if (game.status) heading.appendChild(createStatus(game.status));
+
+    const buttons = document.createElement('div');
+    buttons.className = 'pf-solo__buttons';
+    const link = createLinkButton(game.link);
+    if (link) buttons.appendChild(link);
+    if ((game.media && game.media.length > 1) || (game.assets && game.assets.length)) {
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'pf-button pf-button--ghost';
+        more.textContent = 'See more';
+        more.setAttribute('aria-label', `See more about ${game.title}`);
+        more.addEventListener('click', () => openSoloGame(game));
+        buttons.appendChild(more);
+    }
+
+    // Every part gets its own row, so both games line up
+    const parts = [
+        stage,
+        heading,
+        createTags(gameTags(game)),
+        createParagraphs(game.description, 'pf-solo__text'),
+        buttons,
+    ];
+    block.append(...parts.map(part => part || document.createElement('div')));
+    return block;
 }
 
-function showGame(index) {
-    const game = games[index];
-    const player = document.getElementById('game-player');
-
-    // Slideshow (falls back to the thumbnail if there is no media)
-    const slides = (game.media && game.media.length)
-        ? game.media
-        : [{ type: 'image', src: game.thumbnail, caption: '' }];
-    const show = createSlideshow(slides, { shape: 'wide', label: `${game.title} slideshow` });
-    player.querySelector('.pf-player__show').replaceChildren(show.element);
-
-    player.querySelector('.pf-player__title').textContent = game.title;
-
-    const tags = createTags(gameTags(game));
-    player.querySelector('.pf-player__tags').replaceChildren(...(tags ? [tags] : []));
-
-    const description = player.querySelector('.pf-player__description');
-    const text = createParagraphs(game.description, 'pf-player__text');
-    description.replaceChildren(...(text ? [text] : []));
-    description.scrollTop = 0;
-
-    document.querySelectorAll('#game-list .pf-list-item').forEach((row, i) => {
-        row.classList.toggle('is-active', i === index);
-        row.setAttribute('aria-current', i === index ? 'true' : 'false');
+// The same kind of pop-up as the team projects: screenshots, then what I made
+function openSoloGame(game) {
+    const [first, ...pictures] = game.media;
+    openProject({
+        kind: game.kind,
+        title: game.title,
+        items: [
+            first,
+            ...pictures.map(item => ({ ...item, section: 'Screenshots' })),
+            ...(game.assets || []).map(item => ({ ...item, section: 'What I made' })),
+        ],
+        parts: [
+            createParagraphs(game.description),
+            createTags(gameTags(game)),
+            createLinkButton(game.link),
+        ],
     });
 }
-
-
-// ---------------------------------------------------------------------
-//  Part 1: right column (list of games)
-// ---------------------------------------------------------------------
-function buildList(list) {
-    list.innerHTML = '';
-    games.forEach((game, index) => {
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'pf-list-item';
-
-        const thumb = document.createElement('div');
-        thumb.className = 'pf-list-item__thumb';
-        thumb.appendChild(createImage(game.thumbnail, game.title));
-
-        const count = (game.media || []).length;
-        const text = document.createElement('div');
-        text.className = 'pf-list-item__text';
-        text.innerHTML = `
-            <span class="pf-list-item__title">${game.title}</span>
-            <span class="pf-list-item__meta">${[game.role, `${count} ${count === 1 ? 'item' : 'items'}`].filter(Boolean).join(', ')}</span>
-        `;
-
-        row.append(thumb, text);
-        row.addEventListener('click', () => showGame(index));
-        list.appendChild(row);
-    });
-}
-
 
 // ---------------------------------------------------------------------
 //  Part 2: contributions gallery + pop-up
 // ---------------------------------------------------------------------
 function buildGallery(gallery) {
     gallery.innerHTML = '';
-    gallery.className = 'pf-card-grid pf-grid-landscape';
+    gallery.className = 'pf-tiles pf-tiles--three';
     gameContributions.forEach(game => {
         gallery.appendChild(createCard({
             image: game.thumbnail,
             title: game.title,
             subtitle: [game.role, game.year].filter(Boolean).join(', '),
+            status: game.status,
             ratio: 'landscape',
             onSelect: () => openGameDetails(game),
         }));
     });
 }
 
-// Pop-up:
-//   top    = slideshow of "media" (video first, then screenshots), with arrows
-//   below  = title, tags, "My Contributions" gallery, description
-// The thumbnail is only used for the tile. If a game has no media yet,
-// the thumbnail fills in so the pop-up isn't empty.
+// Pop-up: the first "media" item is large at the top, then the title and text,
+// then every other picture. If a game has no media yet, the thumbnail fills in.
 function openGameDetails(game) {
     const media = (game.media && game.media.length)
         ? game.media
         : [{ type: 'image', src: game.thumbnail, caption: '' }];
+    const mine = game.contributionImages || [];
 
-    const show = createSlideshow(media, {
-        shape: 'wide',
-        label: `${game.title} preview`,
-        autoplayVideos: true,
-    });
-    show.element.classList.add('pf-slideshow--popup');
-
-    openDetails({
-        hero: show.element,
-        onArrowKey: show.step,
+    openProject({
+        kind: game.kind,
         title: game.title,
+        items: [...media, ...mine],
+        albumHeading: mine.length ? 'My Contributions' : '',
         parts: [
-            createTags(gameTags(game)),
-            createGallery(game.contributionImages, 'My Contributions'),
             createParagraphs(game.description),
+            createTags(gameTags(game)),
+            createLinkButton(game.link),
         ],
     });
 }

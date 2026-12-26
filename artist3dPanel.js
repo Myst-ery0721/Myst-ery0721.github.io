@@ -1,62 +1,62 @@
 // =====================================================================
-//  3D ARTIST PANEL
-//  Left:  one live Sketchfab model (reuses the friend's ModelManager)
-//  Right: image gallery, click to open a slideshow pop-up
+//  3D WORK SECTION
+//  1. Featured project (slideshow + text + its models)
+//  2. Two large tiles
+//  3. Smaller tiles
+//  All text and pictures come from portfolioData.js
 // =====================================================================
-import { featured3DModel, projects3D, settings } from './portfolioData.js';
-import { ModelManager } from './modelHandler.js';
-import { createCard, openArtworkDetails } from './components.js';
+import { featuredProject, majorProjects, moreProjects } from './portfolioData.js';
+import {
+    createCard, createSlideshow, createTags, createParagraphs,
+    createLinkButton, createStatus, openArtworkDetails,
+} from './components.js';
 
-export async function init3DPanel() {
-    initGallery();
-    await initFeaturedModel();
+export function init3DPanel() {
+    buildFeatured();
+    buildTiles('featured-models', featuredProject.models, 'landscape');
+    buildTiles('major-projects', majorProjects, 'landscape');
+    buildTiles('more-projects', moreProjects, 'square');
 }
 
-async function initFeaturedModel() {
-    const container = document.getElementById('model-container');
-    if (!container || !featured3DModel || !featured3DModel.sketchfabId) return;
+function buildFeatured() {
+    const holder = document.getElementById('featured-project');
+    if (!holder) return;
 
-    // Same viewer as before, just without the thumbnail selector
-    const manager = new ModelManager();
-    const ready = await manager.initialize('model-container');
-    if (!ready) return;
-
-    const id = featured3DModel.sketchfabId;
-    const known = manager.models.find(m => m.src === id);
-    const model = known || {
-        type: 'sketchfab',
-        src: id,
-        embedUrl: `https://sketchfab.com/models/${id}/embed?ui_theme=dark&transparent=0&autostart=1&ui_annotations=0&ui_controls=1&ui_inspector=0&ui_help=0&ui_settings=0&ui_vr=0&ui_fullscreen=1&ui_hint=0`,
-        title: featured3DModel.title,
-    };
-
-    await manager.loadModel(model);
-
-    const caption = document.getElementById('featured-model-caption');
-    if (caption) {
-        caption.innerHTML = `
-            <span class="pf-featured__title">${featured3DModel.title || model.title || ''}</span>
-            ${featured3DModel.caption ? `<span class="pf-featured__hint">${featured3DModel.caption}</span>` : ''}
-        `;
-    }
-}
-
-function initGallery() {
-    const gallery = document.getElementById('model-gallery');
-    if (!gallery) return;
-
-    const ratio = ['square', 'portrait', 'landscape'].includes(settings.threeDTileStyle)
-        ? settings.threeDTileStyle : 'square';
-
-    gallery.className = `pf-card-grid pf-grid-3d pf-grid-${ratio}`;
-    gallery.innerHTML = '';
-
-    projects3D.forEach(project => {
-        gallery.appendChild(createCard({
-            image: project.image,
-            title: project.title,
-            ratio,
-            onSelect: () => openArtworkDetails(project),
-        }));
+    const show = createSlideshow(featuredProject.media, {
+        shape: 'wide',
+        label: `${featuredProject.title} slideshow`,
+        autoplayVideos: true,
     });
+
+    if (featuredProject.status) {
+        show.element.querySelector('.pf-slideshow__stage').appendChild(createStatus(featuredProject.status));
+    }
+
+    const info = document.createElement('div');
+    info.className = 'pf-feature__info';
+    info.innerHTML = `
+        <p class="pf-feature__label">${featuredProject.label}</p>
+        <h3 class="pf-player__title">${featuredProject.title}</h3>
+    `;
+    info.append(...[
+        createTags(featuredProject.tags),
+        createParagraphs(featuredProject.description),
+        createLinkButton(featuredProject.link),
+    ].filter(Boolean));
+
+    holder.replaceChildren(show.element, info);
+}
+
+function buildTiles(id, projects, ratio) {
+    const holder = document.getElementById(id);
+    if (!holder) return;
+    holder.replaceChildren(...projects.map(project => createCard({
+        image: project.image,
+        video: project.video,
+        title: project.title,
+        subtitle: project.subtitle,
+        status: project.status,
+        ratio,
+        onSelect: () => openArtworkDetails(project),
+    })));
 }

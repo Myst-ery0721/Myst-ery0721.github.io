@@ -161,166 +161,402 @@ export const referenceSheets = [
 
 
 // ---------------------------------------------------------------------
-//  GAME DEV PANEL: SOLO PROJECTS (top part)
-//  Shown in the slideshow (left) and the list of games (right).
-//  Each game is one "folder". Tip: keep each game's files in its own
-//  folder, e.g. img/GAMES/my-game/thumb.png
+//  3D WORK
+//  Pictures and videos for this part are in img/work/
 //
-//  thumbnail   = cover image (right-side list)
-//  description = what the game is + what you did, in one paragraph.
-//                Shown under the slideshow.
-//  media       = slideshow items, in order. Types:
-//                  { type: 'image',   src: '...', caption: '' }
-//                  { type: 'video',   src: '...mp4', caption: '' }
-//                  { type: 'youtube', id: 'VIDEO_ID', caption: '' }
+//  Fields you can use in every project below:
+//    title, role, description, tags
+//    kind   = what kind of project it is, shown in red above the title
+//    status = (optional) bubble in the upper right of the tile:
+//             'Released', 'In progress' or 'Prototype' (games only)
+//    image  = the tile (and the first picture in the pop-up)
+//    video  = (optional) a short video that plays on the tile instead
+//    media  = the slides in the pop-up:
+//               { type: 'image', src: '...jpg', caption: '' }
+//               { type: 'video', src: '...mp4', caption: '' }
+//    link   = (optional) { url: '...', label: 'Play the game' }
+// ---------------------------------------------------------------------
+
+// Small helper: turntable, wireframes, UVs and texture of one Panagimpan model
+const panagimpanModel = (id, title, triangles, about) => ({
+    title,
+    subtitle: `${triangles} triangles`,
+    image: `img/work/pan-${id}.jpg`,
+    video: `img/work/pan-${id}.mp4`,
+    description: about,
+    tags: ['Panagimpan', `${triangles} triangles`, 'Blender'],
+    media: [
+        { type: 'video', src: `img/work/pan-${id}.mp4`, poster: `img/work/pan-${id}.jpg`, caption: 'Turnaround' },
+        { type: 'image', src: `img/work/pan-${id}-wire1.jpg`, caption: 'Wireframe, front' },
+        { type: 'image', src: `img/work/pan-${id}-wire2.jpg`, caption: 'Wireframe, back' },
+        { type: 'image', src: `img/work/pan-${id}-uv.jpg`, caption: 'UV layout' },
+        { type: 'image', src: `img/work/pan-${id}-tex.jpg`, caption: 'Texture' },
+    ],
+});
+
+// The big project at the top
+export const featuredProject = {
+    title: 'Panagimpan',
+    status: 'Released',
+    label: 'Capstone project',
+    description: 'A game about guessing how your friend feels, played by two people on one phone. It is our capstone project at Kerberos Studios, a team of five.\n\nI am the only 3D artist on the team, so every 3D model in the game is mine.',
+    tags: ['Sole 3D Artist', 'Kerberos Studios', 'Blender'],
+    link: { url: 'https://kerberos-studios.itch.io/panagimpan', label: 'View on itch.io' },
+    media: [
+        { type: 'video', src: 'img/work/pan-gameplay.mp4', poster: 'img/work/pan-cover.jpg', caption: 'Game video' },
+        { type: 'video', src: 'img/work/pan-reel.mp4', poster: 'img/work/pan-reel.jpg', caption: 'The five models' },
+        { type: 'image', src: 'img/work/pan-cover.jpg', caption: 'Key art' },
+    ],
+    models: [
+        panagimpanModel('jeepney', 'Jeepney', '5,873', 'A toy-like version of the Filipino jeepney.'),
+        panagimpanModel('book', 'School Book', '9,699', 'A pop-up book that opens into a small school and city.'),
+        panagimpanModel('tusok', 'Tusok-Tusok', '8,812', 'Filipino street food on sticks, stacked into a little building.'),
+        panagimpanModel('house', 'Blanket House', '6,062', 'A tent made of blankets with a front door and a pair of slippers.'),
+        panagimpanModel('trumpo', 'Trumpo', '5,179', 'A traditional spinning top with its rope still wrapped around it.'),
+    ],
+};
+
+// The same five models for the Games pop-up: spinning first, then the wireframes
+const panagimpanContributions = [
+    ...featuredProject.models.map(model => ({ ...model.media[0], type: 'loop', caption: `${model.title}, ${model.subtitle}`, section: 'My Contributions' })),
+    ...featuredProject.models.map(model => ({ ...model.media[1], caption: model.title, section: 'Wireframes' })),
+];
+
+// Everything modelled for Scrap & Serve. Used by the 3D tile and by the Games tile.
+// "section" starts a new labelled group in the pop-up.
+const sns = (name, caption, section) => ({ type: 'image', src: `img/work/sns-${name}.jpg`, caption, section });
+const willieClip = (name, caption) => ({ type: 'loop', src: `img/work/sns-willie-${name}.mp4`, poster: `img/work/sns-willie-${name}.jpg`, ratio: 1, caption, section: "Willie's animations" });
+const scrapAndServeMedia = [
+    { type: 'video', src: 'img/work/sns-willie.mp4', poster: 'img/work/sns-willie.jpg', caption: 'Willie, the player character', section: 'Willie' },
+    willieClip('idle', 'Idle'),
+    willieClip('walk', 'Walk'),
+    willieClip('grab', 'Grab'),
+    willieClip('turn', 'Turnaround'),
+    sns('willie-grey', 'Untextured model', "Willie's model and hats"),
+    sns('willie-wire', 'Wireframe. Body and clothes: 14,919 triangles', "Willie's model and hats"),
+    sns('hats', 'Hats', "Willie's model and hats"),
+    { type: 'video', src: 'img/work/sns-workshops.mp4', poster: 'img/work/sns-workshops.jpg', caption: 'All five, animated', section: 'Workstations' },
+    sns('press', 'Hydraulic press', 'Workstations'),
+    sns('molding', 'Molding', 'Workstations'),
+    sns('refining', 'Refining', 'Workstations'),
+    sns('weaving', 'Weaving', 'Workstations'),
+    sns('wiring', 'Wiring', 'Workstations'),
+    sns('emptyslot', 'Empty slot', 'Workstations'),
+    sns('raw', 'Raw materials', 'Materials and items'),
+    sns('processed', 'Processed materials', 'Materials and items'),
+    sns('tier12', 'Tier 1 and 2 items', 'Materials and items'),
+    sns('tier3', 'Tier 3 items', 'Materials and items'),
+    sns('rooms', 'All eight rooms', 'Underground rooms'),
+    sns('player', 'Player room', 'Underground rooms'),
+    sns('recycler', 'Recycler room', 'Underground rooms'),
+    sns('rubber', 'Rubber plant', 'Underground rooms'),
+    sns('furnace', 'Furnace room', 'Underground rooms'),
+    sns('smelter', 'Smelter room', 'Underground rooms'),
+    sns('copper', 'Copper room', 'Underground rooms'),
+    sns('plants', 'Plant room', 'Underground rooms'),
+    sns('construction', 'Construction site', 'Underground rooms'),
+];
+// One looping animation of Mr. Coon
+const coonClip = (name, caption) => ({ type: 'loop', src: `img/work/coon-${name}.mp4`, poster: `img/work/coon-${name}.jpg`, ratio: 1, caption, section: 'Animations' });
+
+// One step of how Mr. Coon was made
+const coonStep = (name, caption, section) => ({ type: 'image', src: `img/work/coon-${name}.jpg`, caption, section });
+
+// Two large tiles
+export const majorProjects = [
+    {
+        title: 'Scrap & Serve',
+        status: 'In progress',
+        subtitle: 'Lead 3D Artist, Likha Forge',
+        image: 'img/work/sns-willie.jpg',
+        video: ['img/work/sns-willie.mp4', 'img/work/sns-workshops.mp4'], // play one after another, then loop
+        description: 'Craft fast, meet the quota and survive another day. I led the 3D art for this game with team Likha Forge. Everything shown here is my own work: Willie, the workstations, the materials and items, and the underground rooms.\n\nWe are currently rebuilding the game.',
+        kind: 'Team project',
+        tags: ['Lead 3D Artist', 'Likha Forge', 'Blender', 'Unity'],
+        link: { url: 'https://mysteryarts.itch.io/scrap-n-serve', label: 'Play the alpha' },
+        media: scrapAndServeMedia,
+    },
+    {
+        title: 'Mr. Coon',
+        subtitle: 'Personal project, hand-painted',
+        image: 'img/work/coon.jpg',
+        video: 'img/work/coon-tile.mp4', // smaller copy for the tile; the pop-up plays the full one
+        description: 'My first hand-painted character: a very tired raccoon on his way to work. I took him from the first model to a painted texture, a rig and a set of animations.\n\n15,239 triangles in total: 13,744 for Mr. Coon and 1,495 for his briefcase.',
+        kind: 'Personal project',
+        tags: ['Hand-painted', '15,239 triangles', '49-bone rig', '6 animations', 'Blender'],
+        media: [
+            { type: 'video', src: 'img/work/coon.mp4', poster: 'img/work/coon.jpg', caption: 'All animations' },
+            coonClip('idle', 'Idle'),
+            coonClip('walk', 'Walk'),
+            coonClip('run', 'Run'),
+            coonClip('jump', 'Jump'),
+            coonClip('push', 'Push'),
+            coonClip('pull', 'Pull'),
+            coonStep('model', '1. First sculpt', 'How I made him'),
+            coonStep('clothes', '2. Body shapes and clothes', 'How I made him'),
+            coonStep('lowpoly', '3. Low-poly model', 'How I made him'),
+            coonStep('paint', '4. Hand-painted texture', 'How I made him'),
+            coonStep('final', '5. Finished model', 'How I made him'),
+            coonStep('bones', '6. Skeleton: 49 bones', 'Getting him ready to move'),
+            coonStep('weights', '7. Weight painting', 'Getting him ready to move'),
+            coonStep('rig', '8. Rig controls', 'Getting him ready to move'),
+            coonStep('faces', '9. Facial expressions', 'Getting him ready to move'),
+        ],
+    },
+];
+
+// Smaller tiles
+const pic = (name, caption, section) => ({ type: 'image', src: `img/work/${name}.jpg`, caption, section });
+export const moreProjects = [
+    {
+        title: 'Epic Sword',
+        subtitle: 'Prop',
+        image: 'img/work/sword-hilt.jpg',
+        description: 'A cursed sword with an eye in its guard. I sculpted the bone hilt in Blender, then textured it in Substance Painter with worn bone, dried blood and old metal.',
+        kind: 'Personal project',
+        tags: ['Blender', 'Substance Painter', '51,874 triangles', '9 texture sets, 2048 px'],
+        media: [
+            { type: 'image', src: 'img/work/sword-hilt.jpg', caption: 'Hilt' },
+            { type: 'image', src: 'img/work/sword-upper.jpg', caption: 'Grip and guard' },
+            { type: 'image', src: 'img/work/sword-full.jpg', caption: 'Full sword' },
+            { type: 'video', src: 'img/work/sword.mp4', poster: 'img/work/sword.jpg', caption: 'Turnaround' },
+            { type: 'image', src: 'img/work/sword-sculpt.jpg', caption: 'Sculpt' },
+            { type: 'image', src: 'img/work/sword-substance.jpg', caption: 'Texturing in Substance Painter' },
+            { type: 'image', src: 'img/work/sword-poly.jpg', caption: 'In Blender, with the polycount' },
+            { type: 'image', src: 'img/work/sword-angle.jpg', caption: 'Side angle' },
+        ],
+    },
+    {
+        title: 'Medieval House',
+        subtitle: 'Environment',
+        image: 'img/work/cottage-corner.jpg',
+        description: 'A crooked timber house in a forest clearing. I textured the house in Substance Painter, then built and lit the scene around it in Blender.',
+        kind: 'Personal project',
+        tags: ['Blender', 'Substance Painter'],
+        media: [
+            { type: 'image', src: 'img/work/cottage-main.jpg', caption: 'Forest scene' },
+            { type: 'image', src: 'img/work/cottage-corner.jpg', caption: 'Corner' },
+            { type: 'image', src: 'img/work/cottage-front.jpg', caption: 'Front' },
+            { type: 'image', src: 'img/work/cottage-textured.jpg', caption: 'Textured model' },
+            { type: 'image', src: 'img/work/cottage-clay.jpg', caption: 'Untextured model' },
+            { type: 'image', src: 'img/work/cottage-scene.jpg', caption: 'Untextured scene' },
+            { type: 'image', src: 'img/work/cottage-substance.jpg', caption: 'Texturing in Substance Painter' },
+        ],
+    },
+    {
+        title: 'Snap! Polteroid',
+        subtitle: 'Rooms and props',
+        image: 'img/work/polteroid-camera-tile.jpg',
+        description: 'Four furnished rooms and a set of small stylized props, made for our game Snap! Polteroid. Most of the rooms keep to red, black and white.',
+        kind: 'Class project',
+        tags: ['Environment', 'Props', 'Stylized', 'Blender'],
+        media: [
+            { type: 'video', src: 'img/work/polteroid.mp4', poster: 'img/work/polteroid.jpg', caption: 'Prototype gameplay' },
+            pic('room-pink', 'Pink bedroom, in the game', 'Rooms'),
+            pic('room-living', 'Living room', 'Rooms'),
+            pic('room-bedroom', 'Bedroom', 'Rooms'),
+            pic('room-kitchen', 'Kitchen', 'Rooms'),
+            pic('room-all', 'All four rooms together', 'Rooms'),
+            pic('prop-camera', 'Instant camera', 'Props'),
+            pic('prop-camera-stickers', 'Camera with stickers', 'Props'),
+            pic('prop-set', 'Quill, book and pouch', 'Props'),
+            pic('prop-key', 'Key', 'Props'),
+        ],
+    },
+    {
+        title: 'Witch Cat',
+        subtitle: 'Sculpted character',
+        image: 'img/work/cat-final.jpg',
+        description: 'A small cat in a very large hat. Most of the work went into the cloth: the felt brim, the wrapped scarf and the robe.',
+        kind: 'Personal project',
+        tags: ['Sculpting', 'Blender'],
+        media: [
+            { type: 'image', src: 'img/work/cat-final.jpg', caption: 'Final' },
+            { type: 'image', src: 'img/work/cat-fabric.jpg', caption: 'Fabric textures' },
+            { type: 'image', src: 'img/work/cat-trim.jpg', caption: 'Trim and fur' },
+            { type: 'image', src: 'img/work/cat-model.jpg', caption: 'First colours' },
+        ],
+    },
+];
+
+// ---------------------------------------------------------------------
+//  GAMES: SOLO PROJECTS (side by side, "See more" opens a pop-up)
+//    media  = the first one is on the page, the others are screenshots
+//    assets = "What I made"
+//  The temp-... pictures are TEMPORARY thumbnails. To replace one, put
+//  your own picture in img/GameDev/ and change the path here.
 // ---------------------------------------------------------------------
 export const games = [
     {
-        title: 'Game Title 1',
-        thumbnail: 'img/GameDev/circus.png',
-        role: '3D Artist',
-        year: '2025',
-        tools: ['Unity', 'Blender', 'Substance Painter'],
-        description: 'What the game is, who you made it with, and what you contributed: for example, you modeled and textured the characters, designed the environment props, and set up materials and lighting in Unity.',
+        title: 'Seal Splash',
+        status: 'Released',
+        thumbnail: 'img/GameDev/seal-cover.jpg',
+        role: 'Solo developer',
+        kind: 'Personal project',
+        tools: ['Unity', 'Playable'],
+        description: 'The seals are bored, the pool is open, and they picked you as their playmate. Boop each one before it dives, keep your combo going, and watch out for the friend who goes boom.\n\nEndless waves, four kinds of seals, and combos that multiply your score up to x3.',
+        link: { url: 'https://mysteryarts.itch.io/seal-splash', label: 'Play now' },
         media: [
-            // { type: 'video', src: 'img/GAMES/game1/trailer.mp4', caption: 'Gameplay' },
-            // { type: 'youtube', id: 'PASTE_VIDEO_ID', caption: 'Trailer' },
-            { type: 'image', src: 'img/GAMES/game1/shot1.png', caption: 'Main menu' },
-            { type: 'image', src: 'img/GAMES/game1/shot2.png', caption: 'First level' },
+            { type: 'video', src: 'img/work/seal-gameplay.mp4', poster: 'img/GameDev/seal-1.jpg', caption: 'Gameplay' },
+            { type: 'image', src: 'img/GameDev/seal-3.jpg', caption: 'Later waves mix in seals you should not boop' },
+            { type: 'image', src: 'img/GameDev/seal-2.jpg', caption: 'Combo' },
+            { type: 'image', src: 'img/GameDev/seal-4.jpg', caption: 'The first wave' },
+            { type: 'image', src: 'img/GameDev/seal-types.jpg', caption: 'The four seals' },
+        ],
+        assets: [
+            { type: 'image', src: 'img/GameDev/seal-model-normal.jpg', caption: 'Normal seal' },
+            { type: 'image', src: 'img/GameDev/seal-model-tough.jpg', caption: 'Tough seal' },
+            { type: 'image', src: 'img/GameDev/seal-model-baby.jpg', caption: 'Baby seal' },
+            { type: 'image', src: 'img/GameDev/seal-floaters.jpg', caption: 'The floaters' },
         ],
     },
     {
-        title: 'Game Title 2',
-        thumbnail: 'img/GAMES/game2/thumb.png',
-        role: 'Character Artist',
-        year: '2024',
-        tools: ['Blender'],
-        description: 'Describe the second game and your part in it.',
+        title: 'Woolf Out!!!',
+        status: 'Released',
+        thumbnail: 'img/GameDev/woolf-cover.jpg',
+        role: 'Solo developer',
+        kind: 'Personal project',
+        tools: ['Unity', 'Playable'],
+        description: 'Annie is a wolf who wants to prove she is good, so she dresses up as a sheep. The herd is not convinced.\n\nShe never fights back. Build walls, ring bells and howl to trap the sheep, and let their own bombs do the rest. This was my first solo game.',
+        link: { url: 'https://mysteryarts.itch.io/woolf-out', label: 'Play now' },
         media: [
-            { type: 'image', src: 'img/GAMES/game2/shot1.png', caption: '' },
+            { type: 'video', src: 'img/work/woolf-gameplay.mp4', poster: 'img/GameDev/woolf-1.jpg', caption: 'Gameplay' },
+            { type: 'image', src: 'img/GameDev/woolf-5.jpg', caption: 'A howl freezes the sheep in place' },
+            { type: 'image', src: 'img/GameDev/woolf-6.jpg', caption: 'The bombs leave fire behind' },
+            { type: 'image', src: 'img/GameDev/woolf-4.jpg', caption: 'Placing walls' },
+            { type: 'image', src: 'img/GameDev/woolf-3.jpg', caption: 'How to win' },
         ],
-    },
-    {
-        title: 'Game Title 3',
-        thumbnail: 'img/GAMES/game3/thumb.png',
-        role: 'Environment Artist',
-        year: '2024',
-        tools: ['Unity'],
-        description: 'Describe the third game and your part in it.',
-        media: [
-            { type: 'image', src: 'img/GAMES/game3/shot1.png', caption: '' },
+        assets: [
+            { type: 'image', src: 'img/GameDev/woolf-art-annie.jpg', caption: 'Annie, sketch' },
+            { type: 'image', src: 'img/GameDev/woolf-art-sheep-blue.jpg', caption: 'Sheep, first colors' },
+            { type: 'image', src: 'img/GameDev/woolf-art-sheep-orange.jpg', caption: 'Sheep, second colors' },
+            { type: 'loop', src: 'img/work/woolf-characters.mp4', poster: 'img/GameDev/woolf-characters.jpg', caption: 'The finished art, animated' },
         ],
     },
 ];
 
 
 // ---------------------------------------------------------------------
-//  GAME DEV PANEL: CONTRIBUTIONS (bottom gallery)
-//  Games you worked on with others.
-//
-//  thumbnail          = the tile image ONLY (not used in the pop-up)
-//  media              = the big preview at the top of the pop-up, with
-//                       arrows. Put the video first, then screenshots.
-//                       Videos play automatically (muted).
-//                         { type: 'video',   src: '...mp4', caption: '' }
-//                         { type: 'youtube', id: 'VIDEO_ID', caption: '' }
-//                         { type: 'image',   src: '...png', caption: '' }
-//  contributionImages = the "My Contributions" gallery below the title:
-//                       your models, textures, concept art for that game
-//                         { src: '...png', caption: 'Character model' }
-//  description        = paragraph under the gallery
-//
-//  If this list is empty, the whole Contributions section hides.
+//  GAMES: TEAM PROJECTS (tiles, click for a pop-up)
+//    thumbnail = the tile picture
+//    media     = shown in the pop-up. The first one is the large one at the top
 // ---------------------------------------------------------------------
 export const gameContributions = [
     {
-        title: 'GAME JAM INDIE CRITICAL: THE CIRCUS',
-        thumbnail: 'img/GameDev/circusThumbnail.png',
-        role: 'Environment Artist',
-        year: '2025',
-        tools: ['Unity', 'Blender'],
+        title: 'Panagimpan',
+        status: 'Released',
+        thumbnail: 'img/GameDev/pan-tile.jpg',
+        role: 'Sole 3D Asset Artist',
+        kind: 'Capstone project',
+        tools: ['Kerberos Studios'],
+        link: { url: 'https://kerberos-studios.itch.io/panagimpan', label: 'View on itch.io' },
         media: [
-            // { type: 'video', src: 'img/GAMES/contribution1/trailer.mp4', caption: 'Gameplay trailer' },
-            { type: 'video', src: 'img/GameDev/circus.mp4', caption: 'Screenshot' },
-            { type: 'image', src: 'img/GAMES/contribution1/shot2.png', caption: 'Screenshot' },
+            { type: 'video', src: 'img/work/pan-gameplay.mp4', poster: 'img/work/pan-cover.jpg', caption: '' },
+            { type: 'image', src: 'img/GameDev/pan-screens.jpg', caption: 'Screens from the game', section: 'Screenshots' },
+            ...panagimpanContributions,
+        ],
+        description: 'One phone. Two friends. Can you guess how they feel? You answer by making the face, and the game reads it through the camera. I made every 3D model in the game.',
+    },
+    {
+        title: 'Scrap & Serve',
+        status: 'In progress',
+        thumbnail: 'img/GameDev/scrap-cover.jpg',
+        role: 'Lead 3D Asset Artist',
+        kind: 'Team project',
+        tools: ['Likha Forge', 'Made in Unity'],
+        link: { url: 'https://mysteryarts.itch.io/scrap-n-serve', label: 'Play the alpha' },
+        media: [
+            { type: 'video', src: 'img/work/sns-gameplay.mp4', poster: 'img/GameDev/scrap-cover.jpg', caption: 'Gameplay' },
+            { type: 'image', src: 'img/GameDev/scrap-2.jpg', caption: 'Ordering materials', section: 'Screenshots' },
+            { type: 'image', src: 'img/GameDev/scrap-1.jpg', caption: 'The underground rooms', section: 'Screenshots' },
+            ...scrapAndServeMedia,
+        ],
+        description: 'Craft fast, meet the quota and survive another day. I led the 3D art and made the main character, workstations, items and rooms.',
+    },
+    {
+        title: 'Snap! Polteroid',
+        status: 'Prototype',
+        thumbnail: 'img/work/polteroid-tile.jpg',
+        role: '3D Asset Artist',
+        kind: 'Class project',
+        tools: ['Kerberos Studios', 'Made in Unity'],
+        media: [
+            { type: 'video', src: 'img/work/polteroid.mp4', poster: 'img/work/polteroid.jpg', caption: 'Prototype gameplay' },
         ],
         contributionImages: [
-            { src: 'img/GAMES/contribution1/my-model1.png', caption: 'Character model' },
-            { src: 'img/GAMES/contribution1/my-model2.png', caption: 'Environment props' },
+            { src: 'img/work/room-pink.jpg', caption: 'Pink bedroom' },
+            { src: 'img/work/room-living.jpg', caption: 'Living room' },
+            { src: 'img/work/room-bedroom.jpg', caption: 'Bedroom' },
+            { src: 'img/work/room-kitchen.jpg', caption: 'Kitchen' },
+            { src: 'img/work/prop-camera.jpg', caption: 'Instant camera' },
+            { src: 'img/work/prop-camera-stickers.jpg', caption: 'Camera with stickers' },
+            { src: 'img/work/prop-set.jpg', caption: 'Quill, book and pouch' },
+            { src: 'img/work/prop-key.jpg', caption: 'Key' },
         ],
-        description: 'What the game is, the team or studio you worked with, and exactly what you contributed.',
+        description: 'Explore dollhouse rooms and catch a ghost on camera. We made this prototype for school, so the characters are still early sketches. I made all the 3D rooms and the small props.',
     },
     {
-        title: 'Contribution Title 2',
-        thumbnail: 'img/GAMES/contribution2/thumb.png',
-        role: 'Prop Artist',
-        year: '2024',
-        tools: ['Blender', 'Substance Painter'],
+        title: 'Motion Sickness',
+        status: 'Prototype',
+        thumbnail: 'img/GameDev/motion-tile.jpg',
+        role: '3D Asset Artist',
+        kind: 'Class project',
+        tools: ['Kerberos Studios', 'VR'],
         media: [
-            { type: 'image', src: 'img/GAMES/contribution2/shot1.png', caption: '' },
+            { type: 'video', src: 'img/work/motion-gameplay.mp4', poster: 'img/GameDev/motion-play-2.jpg', caption: 'Gameplay' },
+            { type: 'image', src: 'img/GameDev/motion-play-1.jpg', caption: 'The course', section: 'Screenshots' },
+            { type: 'image', src: 'img/GameDev/motion-play-2.jpg', caption: 'Picking up the Warp Dagger', section: 'Screenshots' },
+            { type: 'image', src: 'img/GameDev/motion-play-3.jpg', caption: 'Swinging with the grappling gun', section: 'Screenshots' },
+            { type: 'image', src: 'img/work/motion-dagger-1.jpg', caption: 'Warp Dagger', section: 'My Contributions' },
+            { type: 'image', src: 'img/work/motion-dagger-2.jpg', caption: 'Warp Dagger, handle', section: 'My Contributions' },
+            { type: 'image', src: 'img/work/motion-gun-1.jpg', caption: 'Grappling gun', section: 'My Contributions' },
+            { type: 'image', src: 'img/work/motion-gun-2.jpg', caption: 'Grappling gun, other side', section: 'My Contributions' },
+            { type: 'image', src: 'img/work/motion-cube-1.jpg', caption: 'Breakable cube', section: 'My Contributions' },
+            { type: 'image', src: 'img/work/motion-cube-2.jpg', caption: 'The cube breaking apart', section: 'My Contributions' },
+        ],
+        description: 'A short VR game made for our Advanced Physics class. I made the 3D assets.',
+    },
+    {
+        title: 'The Circus',
+        status: 'Released',
+        thumbnail: 'img/GameDev/circus-cover.jpg',
+        role: '2D Asset Artist, backgrounds',
+        kind: 'IndieCritical Summer Jam 2025',
+        tools: ['Kerberos Studios'],
+        link: { url: 'https://kerberos-studios.itch.io/the-circus', label: 'Play now' },
+        media: [
+            { type: 'video', src: 'img/work/circus.mp4', poster: 'img/GameDev/circus4.webp', caption: 'Gameplay' },
+            { type: 'image', src: 'img/GameDev/circus-play-2.jpg', caption: 'Round 1', section: 'Screenshots' },
+            { type: 'image', src: 'img/GameDev/circus-play-1.jpg', caption: 'Round 2', section: 'Screenshots' },
         ],
         contributionImages: [
-            { src: 'img/GAMES/contribution2/my-model1.png', caption: '' },
+            { src: 'img/GameDev/circus4.webp', caption: 'Stage background' },
+            { src: 'img/GameDev/circus5.webp', caption: 'Curtain' },
         ],
-        description: 'Describe the game and your part in it.',
+        description: 'Shoot up some monsters in this carnival-stall style shooter. I painted the 2D backgrounds.',
     },
-];
-
-
-// ---------------------------------------------------------------------
-//  3D ARTIST PANEL
-// ---------------------------------------------------------------------
-
-// The one live 3D model shown on the left.
-// sketchfabId is the code at the end of the Sketchfab link:
-// sketchfab.com/3d-models/name-THIS_PART
-export const featured3DModel = {
-    sketchfabId: '6d11480c70ef4184bc2caf89ed427ab3',
-    title: 'TV Head',
-    caption: 'Drag to rotate and scroll to zoom.',
-};
-
-// The image gallery on the right. Works like the Illustration panel:
-//  image          = tile + first slide in the pop-up
-//  description    = small paragraph under the title
-//  processImages  = extra slides, e.g. blockout, wireframe, textures
-//  tags           = (optional) small labels
-export const projects3D = [
-    // EXAMPLE: 3 slides and two paragraphs.
-    // The extra slides reuse other 3D thumbnails as stand-ins. Replace them
-    // with your real process images, e.g. 'img/3d/process/tvhead-wireframe.png'
     {
-        title: 'TV Head',
-        image: 'img/3d/tvhead.png',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
-        processImages: [
-            { src: 'img/3d/binihat.png', caption: 'Blockout (stand-in image)' },
-            { src: 'img/3d/whiteroom.png', caption: 'Texturing (stand-in image)' },
+        title: "Lily's Dramaturgy",
+        status: 'Released',
+        thumbnail: 'img/GameDev/lily-tile.jpg',
+        role: '2D Asset Artist, props',
+        kind: 'Class project',
+        tools: ['Kerberos Studios'],
+        link: { url: 'https://kerberos-studios.itch.io/lilys-dramaturgy', label: 'View on itch.io' },
+        media: [
+            { type: 'video', src: 'img/work/lily-gameplay.mp4', poster: 'img/GameDev/lily-play-2.jpg', caption: 'Gameplay' },
+            { type: 'image', src: 'img/GameDev/lily-play-1.jpg', caption: 'Cleaning up the trash', section: 'Screenshots' },
+            { type: 'image', src: 'img/GameDev/lily-play-2.jpg', caption: 'Running for the jeepney', section: 'Screenshots' },
+            { type: 'image', src: 'img/GameDev/lily-play-3.jpg', caption: 'Washing the dishes', section: 'Screenshots' },
+            { type: 'image', src: 'img/GameDev/lily-jeepney.jpg', caption: 'Jeepney', section: 'My Contributions' },
+            { type: 'image', src: 'img/GameDev/lily-jeepney-big.jpg', caption: 'Jeepney, close up', section: 'My Contributions' },
+            { type: 'image', src: 'img/GameDev/lily-kwekkwek.jpg', caption: 'Kwek-kwek', section: 'My Contributions' },
+            { type: 'image', src: 'img/GameDev/lily-sponge.jpg', caption: 'Sponge', section: 'My Contributions' },
+            { type: 'image', src: 'img/GameDev/lily-plate-1.jpg', caption: 'Plate', section: 'My Contributions' },
+            { type: 'image', src: 'img/GameDev/lily-plate-2.jpg', caption: 'Second plate', section: 'My Contributions' },
+            { type: 'image', src: 'img/GameDev/lily-trash.jpg', caption: 'Soda cans and trash', section: 'My Contributions' },
+            { type: 'image', src: 'img/GameDev/lily-bin.jpg', caption: 'Garbage can', section: 'My Contributions' },
         ],
-        tags: ['Blender', 'Substance Painter'],
+        description: 'Help shy Lily get through a stressful week of chores, errands and meeting people, told as a paper stage play. I drew the props: the jeepney, kwek-kwek, sponge, plates, soda cans, trash and garbage can.',
     },
-
-    // EXAMPLE: 2 slides and one paragraph
-    {
-        title: 'Roblox Bini Hat',
-        image: 'img/3d/binihat.png',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent mauris, fusce nec tellus sed augue semper porta.',
-        processImages: [
-            { src: 'img/3d/salakot.png', caption: 'Wireframe (stand-in image)' },
-        ],
-        tags: ['Blender', 'Roblox Studio'],
-    },
-
-    // EXAMPLE: 1 slide with text
-    {
-        title: 'Empty White Room',
-        image: 'img/3d/whiteroom.png',
-        description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris massa, vestibulum lacinia arcu eget nulla.',
-        processImages: [],
-        tags: ['Blender'],
-    },
-
-    { title: 'Tarot Cards', image: 'img/3d/tarot.png', description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.', processImages: [] },
-    { title: 'Salakot Hat', image: 'img/3d/salakot.png', description: '', processImages: [] },
-    { title: 'Monitor (Roblox Project)', image: 'img/3d/smashedmonitor.png', description: '', processImages: [] },
 ];
