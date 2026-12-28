@@ -128,7 +128,7 @@
 }
 .pf-card__names { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 
-/* "View details" button on every tile, so visitors know it opens */
+/* "View project" button on every tile, so visitors know it opens */
 .pf-card__more {
     flex: none;
     padding: 0.3rem 0.8rem;
@@ -904,7 +904,7 @@ section[id] { scroll-margin-top: var(--pf-nav-height); }
     .pf-tiles--five > :first-child .pf-card__text { flex-direction: row; align-items: flex-end; }
 }
 
-/* Phones and tablets: name and "View details" go under the picture, so nothing covers the models */
+/* Phones and tablets: name and "View project" go under the picture, so nothing covers the models */
 @media (max-width: 900px) {
     .pf-tiles .pf-card { background: #101010; }
     .pf-tiles .pf-card .pf-card__media { aspect-ratio: auto; }

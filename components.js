@@ -197,11 +197,11 @@ function createAward({ place, event }) {
     return label;
 }
 
-export function createCard({ image, video = '', title, subtitle = '', status = '', award = null, ratio = 'portrait', focus = '', onSelect }) {
+export function createCard({ image, video = '', title, subtitle = '', status = '', award = null, button = 'View project', ratio = 'portrait', focus = '', onSelect }) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = `pf-card pf-ratio-${ratio}`;
-    card.setAttribute('aria-label', `View details: ${title}${award ? `, ${award.place}, ${award.event}` : ''}${status ? `, ${status}` : ''}`);
+    card.setAttribute('aria-label', `${button}: ${title}${award ? `, ${award.place}, ${award.event}` : ''}${status ? `, ${status}` : ''}`);
 
     const media = document.createElement('div');
     media.className = 'pf-card__media';
@@ -225,7 +225,7 @@ export function createCard({ image, video = '', title, subtitle = '', status = '
             <span class="pf-card__title">${title}</span>
             ${subtitle ? `<span class="pf-card__subtitle">${subtitle}</span>` : ''}
         </span>
-        <span class="pf-card__more" aria-hidden="true">View details</span>
+        <span class="pf-card__more" aria-hidden="true">${button}</span>
     `;
     if (award) media.appendChild(createAward(award));
     media.appendChild(text);

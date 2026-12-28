@@ -1,7 +1,7 @@
 // =====================================================================
 //  GAME DEV PANEL
 //  Part 1: SOLO PROJECTS ("games" list)
-//          side by side with video and text, "View details" opens a pop-up
+//          side by side with video and text, "View project" opens a pop-up
 //  Part 2: CONTRIBUTIONS ("gameContributions" list)
 //          gallery, click for a pop-up that autoplays the game's video
 // =====================================================================
@@ -38,7 +38,7 @@ function gameTags(game) {
 
 // ---------------------------------------------------------------------
 //  Part 1: one solo game. The first "media" item is shown here,
-//  everything else is in the "View details" pop-up.
+//  everything else is in the "View project" pop-up.
 // ---------------------------------------------------------------------
 function createSoloGame(game) {
     const first = (game.media && game.media[0]) || { type: 'image', src: game.thumbnail, caption: '' };
@@ -67,8 +67,8 @@ function createSoloGame(game) {
         const more = document.createElement('button');
         more.type = 'button';
         more.className = 'pf-button pf-button--ghost';
-        more.textContent = 'View details';
-        more.setAttribute('aria-label', `View details: ${game.title}`);
+        more.textContent = 'View project';
+        more.setAttribute('aria-label', `View project: ${game.title}`);
         more.addEventListener('click', () => openSoloGame(game));
         buttons.appendChild(more);
     }

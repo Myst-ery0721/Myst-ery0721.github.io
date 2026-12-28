@@ -13,7 +13,7 @@ import {
 
 export function init3DPanel() {
     buildFeatured();
-    buildTiles('featured-models', featuredProject.models, 'landscape');
+    buildTiles('featured-models', featuredProject.models, 'landscape', 'View model');
     buildTiles('major-projects', majorProjects, 'landscape');
     buildTiles('more-projects', moreProjects, 'square');
 }
@@ -47,7 +47,7 @@ function buildFeatured() {
     holder.replaceChildren(show.element, info);
 }
 
-function buildTiles(id, projects, ratio) {
+function buildTiles(id, projects, ratio, button) {
     const holder = document.getElementById(id);
     if (!holder) return;
     holder.replaceChildren(...projects.map(project => createCard({
@@ -56,7 +56,7 @@ function buildTiles(id, projects, ratio) {
         title: project.title,
         subtitle: project.subtitle,
         status: project.status,
-        ratio,
+        ratio, button,
         onSelect: () => openArtworkDetails(project),
     })));
 }
