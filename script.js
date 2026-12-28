@@ -3,7 +3,7 @@
 
 // [ADDED] New portfolio panels (content lives in portfolioData.js)
 import { initIllustrationPanel } from './illustrationPanel.js';
-import { initGamePanel } from './gamePanel.js';
+import { initGamePanel } from './gamePanel.js?v=2';
 import { init3DPanel } from './artist3dPanel.js';
 
 // Game Development Slider
