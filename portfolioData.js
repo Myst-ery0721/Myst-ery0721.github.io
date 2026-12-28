@@ -469,7 +469,7 @@ export const gameContributions = [
         tools: ['Kerberos Studios'],
         link: { url: 'https://kerberos-studios.itch.io/panagimpan', label: 'View on itch.io' },
         media: [
-            { type: 'video', src: 'img/work/pan-gameplay.mp4', poster: 'img/work/pan-cover.jpg', caption: '' },
+            { type: 'video', src: 'img/work/pan-play.mp4', poster: 'img/work/pan-play.jpg', caption: 'Gameplay' },
             { type: 'image', src: 'img/GameDev/pan-screens.jpg', caption: 'Screens from the game', section: 'Screenshots' },
             ...panagimpanContributions,
         ],
