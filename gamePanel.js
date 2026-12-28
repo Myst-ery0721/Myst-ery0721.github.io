@@ -116,6 +116,7 @@ function buildGallery(gallery) {
             title: game.title,
             subtitle: [game.role, game.year].filter(Boolean).join(', '),
             status: game.status,
+            award: game.award,
             ratio: 'landscape',
             onSelect: () => openGameDetails(game),
         }));

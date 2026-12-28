@@ -187,11 +187,21 @@ export function createStatus(status) {
     return bubble;
 }
 
-export function createCard({ image, video = '', title, subtitle = '', status = '', ratio = 'portrait', focus = '', onSelect }) {
+// Gold label in the upper left corner for game jam results.  award: { place, event }
+function createAward({ place, event }) {
+    const label = document.createElement('span');
+    label.className = 'pf-award';
+    const name = document.createElement('strong');
+    name.textContent = place;
+    label.append(name, event);
+    return label;
+}
+
+export function createCard({ image, video = '', title, subtitle = '', status = '', award = null, ratio = 'portrait', focus = '', onSelect }) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = `pf-card pf-ratio-${ratio}`;
-    card.setAttribute('aria-label', `View details: ${title}${status ? `, ${status}` : ''}`);
+    card.setAttribute('aria-label', `View details: ${title}${award ? `, ${award.place}, ${award.event}` : ''}${status ? `, ${status}` : ''}`);
 
     const media = document.createElement('div');
     media.className = 'pf-card__media';
@@ -217,6 +227,7 @@ export function createCard({ image, video = '', title, subtitle = '', status = '
         </span>
         <span class="pf-card__more" aria-hidden="true">View details</span>
     `;
+    if (award) media.appendChild(createAward(award));
     media.appendChild(text);
     if (status) media.appendChild(createStatus(status));
 
