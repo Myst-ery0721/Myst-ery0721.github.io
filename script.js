@@ -330,7 +330,7 @@ const heroCaptions = [
     [4.62, 'Scrap & Serve', 'In the game'],
     [6.29, 'Theriac', 'Village'],
     [9.12, 'Theriac', 'Inside the tree house'],
-    [11.21, 'Mr. Coon', 'Personal project'],
+    [11.21, 'Mr. Raccoon', 'Personal project'],
     [14.21, 'Panagimpan', 'Jeepney'],
     [15.08, 'Panagimpan', 'School Book'],
     [16.08, 'Panagimpan', 'Blanket House'],

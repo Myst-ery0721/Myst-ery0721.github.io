@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="tailwind-lite.css"> <!-- Tailwind with only the classes this site uses. See the note inside the file -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'"> <!-- icons load without holding up the page -->
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="portfolio.css?v=40"> <!-- [ADDED] styles for the new panels. Raise the number after ?v= whenever you change this file, so browsers load the new version -->
+    <link rel="stylesheet" href="portfolio.css?v=41"> <!-- [ADDED] styles for the new panels. Raise the number after ?v= whenever you change this file, so browsers load the new version -->
     <!-- Additional Font (Ery) -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 </head>
@@ -166,7 +166,7 @@
             <div class="pf-wrap">
                 <div id="featured-project" class="pf-feature"></div>
                 <h3 class="pf-row-heading">Models from Panagimpan</h3>
-                <p class="pf-section-intro">Click or tap any project below to see more pictures, videos and details.</p>
+                <p class="pf-click-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i><span><strong>Click or tap any project below</strong> to see more pictures, videos and details.</span></p>
                 <div id="featured-models" class="pf-tiles pf-tiles--five"></div>
 
                 <h3 class="pf-row-heading">Main projects</h3>
@@ -197,6 +197,7 @@
                 <div id="game-contributions-section">
                     <h3 class="pf-row-heading">Team projects</h3>
                     <p class="pf-section-intro">My role in these games is asset artist (2D and 3D). My teammates did the programming.</p>
+                    <p class="pf-click-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i><span><strong>Click or tap any game below</strong> to see gameplay, screenshots and what I made.</span></p>
                     <div id="game-gallery"></div>
                 </div>
                 <div id="solo-games-section">

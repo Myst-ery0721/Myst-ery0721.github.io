@@ -263,11 +263,11 @@ const scrapAndServeMedia = [
     sns('plants', 'Plant room', 'Underground rooms'),
     sns('construction', 'Construction site', 'Underground rooms'),
 ];
-// One looping animation of Mr. Coon
-const coonClip = (name, caption) => ({ type: 'loop', src: `img/work/coon-${name}.mp4`, poster: `img/work/coon-${name}.jpg`, ratio: 1, caption, section: 'Animations' });
+// One looping animation of Mr. Raccoon
+const raccoonClip = (name, caption) => ({ type: 'loop', src: `img/work/raccoon-${name}.mp4`, poster: `img/work/raccoon-${name}.jpg`, ratio: 1, caption, section: 'Animations' });
 
-// One step of how Mr. Coon was made
-const coonStep = (name, caption, section) => ({ type: 'image', src: `img/work/coon-${name}.jpg`, caption, section });
+// One step of how Mr. Raccoon was made
+const raccoonStep = (name, caption, section) => ({ type: 'image', src: `img/work/raccoon-${name}.jpg`, caption, section });
 
 // Two large tiles
 export const majorProjects = [
@@ -284,35 +284,35 @@ export const majorProjects = [
         media: scrapAndServeMedia,
     },
     {
-        title: 'Mr. Coon',
+        title: 'Mr. Raccoon',
         subtitle: 'Personal project, 2025',
-        image: 'img/work/coon.jpg',
-        video: 'img/work/coon-tile.mp4', // smaller copy for the tile; the pop-up plays the full one
-        description: `My first hand-painted character: a very tired raccoon on his way to work. He started as my idea, and my sister, ${mySister}, designed his final look. I took him from the first model to a painted texture, a rig and a set of animations.\n\n15,239 triangles in total: 13,744 for Mr. Coon and 1,495 for his briefcase.`,
+        image: 'img/work/raccoon.jpg',
+        video: 'img/work/raccoon-tile.mp4', // smaller copy for the tile; the pop-up plays the full one
+        description: `My first hand-painted character: a very tired raccoon on his way to work. He started as my idea, and my sister, ${mySister}, designed his final look. I took him from the first model to a painted texture, a rig and a set of animations.\n\n15,239 triangles in total: 13,744 for Mr. Raccoon and 1,495 for his briefcase.`,
         kind: 'Personal project',
         tags: ['2025', 'Hand-painted', '15,239 triangles', '49-bone rig', '6 animations', 'Blender'],
         media: [
-            { type: 'video', src: 'img/work/coon.mp4', poster: 'img/work/coon.jpg', caption: 'All animations' },
-            coonClip('idle', 'Idle'),
-            coonClip('walk', 'Walk'),
-            coonClip('run', 'Run'),
-            coonClip('jump', 'Jump'),
-            coonClip('push', 'Push'),
-            coonClip('pull', 'Pull'),
-            coonStep('model', '1. First sculpt', 'How I made him'),
-            coonStep('clothes', '2. Body shapes and clothes', 'How I made him'),
-            coonStep('lowpoly', '3. Low-poly model', 'How I made him'),
-            coonStep('paint', '4. Hand-painted texture', 'How I made him'),
-            coonStep('final', '5. Finished model', 'How I made him'),
-            coonStep('wire-front', 'Wireframe: 13,744 triangles', 'Wireframe, UVs and textures'),
-            coonStep('wire-back', 'Wireframe, back', 'Wireframe, UVs and textures'),
-            coonStep('uv-body', 'Head and body: UV layout and hand-painted texture', 'Wireframe, UVs and textures'),
-            coonStep('uv-clothes', 'Clothes: UV layout and hand-painted texture', 'Wireframe, UVs and textures'),
-            coonStep('uv-tail', 'Tail: UV layout and hand-painted texture', 'Wireframe, UVs and textures'),
-            coonStep('bones', '6. Skeleton: 49 bones', 'Getting him ready to move'),
-            coonStep('weights', '7. Weight painting', 'Getting him ready to move'),
-            coonStep('rig', '8. Rig controls', 'Getting him ready to move'),
-            coonStep('faces', '9. Facial expressions', 'Getting him ready to move'),
+            { type: 'video', src: 'img/work/raccoon.mp4', poster: 'img/work/raccoon.jpg', caption: 'All animations' },
+            raccoonClip('idle', 'Idle'),
+            raccoonClip('walk', 'Walk'),
+            raccoonClip('run', 'Run'),
+            raccoonClip('jump', 'Jump'),
+            raccoonClip('push', 'Push'),
+            raccoonClip('pull', 'Pull'),
+            raccoonStep('model', '1. First sculpt', 'How I made him'),
+            raccoonStep('clothes', '2. Body shapes and clothes', 'How I made him'),
+            raccoonStep('lowpoly', '3. Low-poly model', 'How I made him'),
+            raccoonStep('paint', '4. Hand-painted texture', 'How I made him'),
+            raccoonStep('final', '5. Finished model', 'How I made him'),
+            raccoonStep('wire-front', 'Wireframe: 13,744 triangles', 'Wireframe, UVs and textures'),
+            raccoonStep('wire-back', 'Wireframe, back', 'Wireframe, UVs and textures'),
+            raccoonStep('uv-body', 'Head and body: UV layout and hand-painted texture', 'Wireframe, UVs and textures'),
+            raccoonStep('uv-clothes', 'Clothes: UV layout and hand-painted texture', 'Wireframe, UVs and textures'),
+            raccoonStep('uv-tail', 'Tail: UV layout and hand-painted texture', 'Wireframe, UVs and textures'),
+            raccoonStep('bones', '6. Skeleton: 49 bones', 'Getting him ready to move'),
+            raccoonStep('weights', '7. Weight painting', 'Getting him ready to move'),
+            raccoonStep('rig', '8. Rig controls', 'Getting him ready to move'),
+            raccoonStep('faces', '9. Facial expressions', 'Getting him ready to move'),
         ],
     },
 ];
