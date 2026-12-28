@@ -29,6 +29,23 @@ export function initGamePanel() {
     } else if (section) {
         section.hidden = true;
     }
+
+    // Direct links, once the rest of the page is built
+    setTimeout(openLinkedGame);
+    window.addEventListener('hashchange', openLinkedGame);
+}
+
+// A link that ends in #theriac opens that team project's pop-up right away.
+// The name is the title in small letters with dashes: "Scrap & Serve" is #scrap-serve
+function openLinkedGame() {
+    const name = window.location.hash.slice(1).toLowerCase();
+    if (!name) return;
+    const index = gameContributions.findIndex(game =>
+        game.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === name);
+    const card = document.querySelectorAll('#game-gallery .pf-card')[index];
+    if (!card || document.querySelector('.pf-modal.is-open')) return;
+    card.focus(); // closing the pop-up brings visitors back to this tile
+    card.click();
 }
 
 function gameTags(game) {
