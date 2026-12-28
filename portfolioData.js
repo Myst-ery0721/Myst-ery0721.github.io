@@ -41,7 +41,7 @@ export const illustrations = [
     {
         title: "Bust Commission: Samurai Guy",
         src: 'img/DIGITAL.ARTIST/Comms (1).jpg',
-        description: 'A commission piece for a client. The process images show the steps I took to create the final artwork, from initial sketches to placing values and polishing the final image.\n\nI used Clip Studio Paint for this piece, focusing on character design and composition.',
+        description: 'A commission piece for a client. The process images show the steps I took to create the final artwork, from initial sketches to placing values and polishing the final image.\n\nI used Clip Studio Paint for this piece, focusing on the character and composition.',
         processImages: [
             { src: 'img/DIGITAL.ARTIST/Comms (2).jpg', caption: 'Sketch' },
             { src: 'img/DIGITAL.ARTIST/Comms (3).jpg', caption: 'Sketch' },
@@ -50,7 +50,7 @@ export const illustrations = [
             { src: 'img/DIGITAL.ARTIST/Comms (6).jpg', caption: 'Polishing' },
             { src: 'img/DIGITAL.ARTIST/Comms (7).jpg', caption: 'Reference Image' },
         ],
-        tags: ['Clip Studio Paint', 'Character Design'],
+        tags: ['Clip Studio Paint', 'Character Illustration'],
         focus: 'top',
     },
 
